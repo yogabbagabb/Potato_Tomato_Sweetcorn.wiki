@@ -10,10 +10,11 @@ The datasets that Yan initially passed to Aahan	(having names like potatoes_mode
 
 # predictionCode
 ## formulaMaker.py
-Prints formulas to be run using any ols function, whether in python or in R, allowing for the addition of VPD, PRECIP, TAVE, VPD2, PRECIP2, TAVE2 where
-			VPD = vpdave5 + vpdave6 + vpdave7 + vpdave8
-			PRECIP = ...
-			...
+Prints formulas to be run using any ols function, whether in python or in R, allowing for the addition of ```VPD```, ```PRECIP```, ```TAVE```, ```VPD2```, ```PRECIP2```, ```TAVE2``` where
+
+                VPD = vpdave5 + vpdave6 + vpdave7 + vpdave8
+                PRECIP = ...
+                ...
 		
 		For one function:
 
@@ -34,8 +35,8 @@ This function tests model configuration C with python, to check if the results i
 ## crop_model_inR.R
 This function is the main prediction function for crop models (as of Aahan's
 implementation of them): Soybean, Potato, Tomato, Sweetcorn.
-## **Ignore** crop_python_model.py
-This is just a leftover.
+## crop_python_model.py
+**Ignore.** This is just a leftover.
 ## printStats.py
 Prints the RMSE and R2 values from a dataframe obtained as a result of running the R prediction function.
 
@@ -43,7 +44,7 @@ Prints the RMSE and R2 values from a dataframe obtained as a result of running t
 ## makeScatter_predictedActual.py
 Makes certain scatter plots:
 Yan asked that models based on three combinations be tested. These three combinations
-were VPD + PRECIP, TAVE + PRECIP, VPDAVE + PRECIP + TAVE. After we train and test certain
+were ```VPD``` + ```PRECIP```, ```TAVE``` + ```PRECIP```, ```VPDAVE``` + ```PRECIP``` + ```TAVE```. After we train and test certain
 configurations of these three combinations, we make scatter plots of the yield that
 each configuration predicts versus the actual yield of a crop (ie potato, tomato or sweetcorn). This code makes those scatter plots.
 ## showKnots.py
