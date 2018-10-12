@@ -5,8 +5,8 @@ Procedure:
    1. If one variant of a predictor (say the variant tave5 in the predictor tave) is null, can we say that the other variants are also null?
    2. If (1) holds, then if one type of climate variable (say tave or vpdave or precip) is null, are all the other types of variables also null?
 
-   * If these conditions do not hold, then the R model prediction code is in need of manipulation.
-   * Fortunately, these conditions do hold for the three crops Potato, Tomato and Sweetcorn.
+        * If these conditions do not hold, then the R model prediction code is in need of manipulation.
+        * Fortunately, these conditions do hold for the three crops Potato, Tomato and Sweetcorn.
  
 
 2. Run showTrend.py with both a linear and quadratic trend. Assess which trend is better and call the favored trend t.
@@ -22,6 +22,9 @@ Procedure:
         but vpdave8 and vpdave9 display quadratic trends,
         then we assume that all vpd variables follow a linear trend
         ```
+    * Why do we this? Even though we will consider both quadratic and linear configurations
+    when choosing models, we wish to examine whether the better configuration (between
+    a quadratic and linear model) is consistent with the better model that we predict using lowess.
 5. Run crop_model_inR.R:
 
     * Choose each predictor, one at a time, from tave, precip, vpdave:
@@ -33,7 +36,7 @@ Procedure:
             RMSE) will be the combination that we use whenever we make models that
             involve the particular predictor.
 
-        * Respect the trend t:
+        * What do we mean by respect the trend t:
           By way of example, suppose that we intend to test the configuration using
           the variants tave5, tave6 and tave7. Then if the trend is linear, the
           model configuration will be yield_ana ~ tave5 + tave6 + tave7. If the 
