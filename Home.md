@@ -16,12 +16,29 @@ ___
 
 For example:
 
+```python
 potatoes_model_data_2016.csv
 
 potato
+```
 
 
-These fields are parsed by various analysis files to identify the crop and data resource needed
-for some operation. Thus, if you change these fields to refer to the name of any other crop and any other corresponding csv located in dataFiles/ then you will enable all but one piece of code to perform relevant analysis related to that newly specified crop. 
+These fields are parsed by certain files to identify the crop and data resource needed
+for operations. For example, the followning snippet often appears in visualization code and, in particular, in `visualizationCode/showKnots.py`.
 
-Why is one piece of code not affected the change? You will additionally have to configure crop_model_in_R.R in predictionCode/ to use details of a particular crop. The additional specifications are explained by searching for tye keyword "CROP PARAMETER" inside the file. There will be, at most, 4 changes that you will have to make in code immediately following this keyword, in order to make the code applicable to a particular crop.
+```python
+def load_yield_data():
+    # Get the name of the crop we wish to examine
+    os.chdir("../")
+    with open("csvNameFile.txt") as f:
+        content = f.readlines()
+    os.chdir(homePath)
+    cropName = content[1].strip("\n").strip("\t")
+```
+   
+
+Thus, if you change these fields to the name of any other crop and any other corresponding csv (which must be located in dataFiles/), then you will enable all but one piece of code to perform analysis for that newly specified crop. 
+
+What is this one piece of code not affected by such a change? That piece of code is predictionCode/crop_model_in_R.R
+
+You will additionally have to configure crop_model_in_R.R in predictionCode/ to use details of a particular crop. The additional specifications are explained by searching for tye keyword "CROP PARAMETER" inside the file. There will be, at most, 4 changes that you will have to make in code immediately following this keyword, in order to make the code applicable to a particular crop.
