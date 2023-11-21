@@ -1,12 +1,12 @@
 # dataFiles
 ## catalog.R
 Stores the model configurations that were previously run using the function
-crop_model_inR.R
+`crop_model_inR.R`
 We store these configurations, because making them is time consuming
 ## examineData.py
-Tests for certain conditions in the dataset; these conditions center around implications about Nullness and NonNullness in the dataset (eg if one variant of a predictor (say the variant tave5 in the predictor tave) is null, can we say that the other variants are also null)
+Tests for certain conditions in the dataset; these conditions center around implications about Nullness and NonNullness in the dataset (eg if one variant of a predictor (say the variant `tave5` in the predictor tave) is null, can we say that the other variants are also null)
 ## preprocessData.py
-The datasets that Yan initially passed to Aahan	(having names like potatoes_model_data_2016.csv, sweetcorn_model_data_2013.csv, tomatoes_model_data_2017.csv) all need to be detrended. That is, we need to obtain yield_ana from each of the datasets before we train models on them (this is just part of the design that Yan and others find reasonable). This code detrends the appropriate dataset (the potato dataset if we're working in the potato folder, tomato dataset if we're in the tomato folder etc) and does a bit more. That additional bit is creating aggregates (like the average value of a predictor across all variants: eg, store mean(tave5...tave8) into the dataset).
+The datasets that Yan initially passed to Aahan	(having names like `potatoes_model_data_2016.csv`, `sweetcorn_model_data_2013.csv`, `tomatoes_model_data_2017.csv`) all need to be detrended. That is, we need to obtain yield_ana from each of the datasets before we train models on them (this is just part of the design that Yan and others find reasonable). This code detrends the appropriate dataset (the potato dataset if we're working in the potato folder, tomato dataset if we're in the tomato folder etc) and does a bit more. That additional bit is creating aggregates (like the average value of a predictor across all variants: eg, store `mean(tave5...tave8)` into the dataset).
 
 # predictionCode
 ## formulaMaker.py
@@ -28,7 +28,7 @@ Prints formulas to be run using any ols function, whether in python or in R, all
 			...
 
 ## formulaMaker_scratch.py
-Prints formulas for all combinations of variants of a predictor (tave, vpdave, precip) where the combinations have 3 members, 4 members or 5 members
+Prints formulas for all combinations of variants of a predictor (`tave`, `vpdave`, `precip`) where the combinations have 3 members, 4 members or 5 members
 
 ## crop_python_model_2.py
 This function tests model configuration C with python, to check if the results it obtains (the values of the statistics for RMSE and R2) match those obtained using R. This is specific to potato.
@@ -57,5 +57,5 @@ for sweetcorn or tomato, by your visual inspection.
 ## showTrend.py
 Plots year against yield and then plots a trend function regressing yield
 against year (you need to specify
-which type of trend function you will use in the function yield_trend)
+which type of trend function you will use in the function `yield_trend`)
 
